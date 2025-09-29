@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <title> Event delegation and dom manipulation</title>
+        <style>
+            li{cursor:pointer; margin:10px;padding:10px;background:#eee;}
+        </style>
+    </head>
+
+    <body>
+        <h1> Event delegation and dom operations</h1>
+        <ul id="parentList">
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+        </ul>
+
+        <button id="addBtn">Add Item</button>
+        <button id="removeBtn">Remove last Item</button>
+        <button id="accessBtn">Access first Item</button>
+
+        <p id="output"></p>
+
+        <script>
+            const parentList=document.getElementById("parentList");
+            const output=document.getElementById("output");
+
+            parentList.addEventListener("click",function(event){
+                if(event.target && event.target.nodeName==="LI"){
+                    output.textContent="you clicked on"+event.target.textContent;
+                }
+            });
+
+            document.getElementById("addBtn").addEventListener("click",function(){
+                let newItem=document.createElement("li");
+                newItem.textContent="New Item"+(parentList.children.length+1);
+                parentList.append(newItem);
+            });
+
+            document.getElementById("removeBtn").addEventListener("click",function(){
+                if(parentList.lastElementChild){
+                    parentList.removeChild(parentList.lastElementChild);
+                }
+                    else{
+                        output.textContent="No items left to remove!";
+                    }
+                
+            });
+
+            document.getElementById("accessBtn").addEventListener("click",function(){
+                if(parentList.firstElementChild){
+                    output.textContent="First item is:" +parentList.firstElementChild.textContent;
+                }
+                    else{
+                        output.textContent="list is empty!";
+                    }
+                
+            });
+
+
+
+        </script>
+    </body>
+</html>

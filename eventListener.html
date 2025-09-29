@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> FSD event delegation and dom</title>
+        <style>
+            img{width:200px; margin-top:10px; border:10px solid black;}
+            #output{margin-top:10px; font-weight:bold; color:blue;font-size:18px;}
+        </style>
+    </head>
+
+    <body>
+        <h1> FSD event delegation and dom </h1>
+        <button id="myButton">Click Me</button><br><br>
+        <img id="myImage" src="C:\Users\NAGESHWARA RAO\Pictures\Screenshots.png" alt="SAMPLE IMAGE">
+        <p id="output">Event messages all appear here</p>
+
+        <script>
+            const out=document.getElementById("output"),
+            btn=document.getElementById("myButton"),
+            img=document.getElementById("myImage");
+
+            btn.addEventListener("click",e=>
+                out.textContent="button clicked from"+e.target.tagName);
+            
+            img.addEventListener("mouseover",e=>{
+                e.target.style.borderColor="red";
+                out.textContent="Mouseover on"+e.target.tagName
+            });
+
+            img.addEventListener("mouseup",e=>
+                e.target.style.borderColor="black");
+
+            documnet.addEventListener("keydown",e=>
+                out.textContent="Key pressed"+key+":"+e.target.tagName);
+                
+           
+        </script>
+    </body>
+
+    
+    
+    
+</html>
