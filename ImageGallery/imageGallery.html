@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Image Gallery</title>
+        <style>
+            body{font-family:sans-serif;text-align:center;}
+            button{margin:5px;padding:5px;cursor:pointer;}
+            .gallery{width=200px; display:flex;flex-wrap:wrap;justify-content:center;}
+            .gallery img{width:200px;height:150px;object-fit:cover;}
+
+        </style>
+    </head>
+
+    <body>
+        <h2> Image Gallery Filter</h2>
+        <div id="buttonsContainer"></div>
+
+        <div class="gallery"id="imageGallery">
+        <img src="" data-tags="city" alt="City">
+        <img src="" data-tags="mountain" alt="Mountain">
+        <img src="" data-tags="beach" alt="Beach">
+        <img src="" data-tags="nature" alt="Nature">
+        <img src="" data-tags="animal" alt="Animal">
+        </div>
+
+        <script>
+            const images=document.querySelectorAll('#imageGallery img');
+            const tagMap={};
+
+            images.forEach(img=>{
+                img.dataset.tags.split(',').forEach(tag=>{
+                    if(!tagMap[tag])tagMap[tag]=[];
+                    tagMap[tag].push(img);
+                });
+            });
+
+            const bc=document.getElementById('buttonsContainer');
+            const allBtn=document.createElement('button');
+            allBtn.textContent='Show All';
+            allBtn.onclick=()=>images.forEach(i=> i.style.display='block');
+            bc.appendChild(allBtn);
+
+            Object.keys(tagMap).forEach(tag=>{
+                const btn=document.createElement('button');
+                btn.textContent=tag;
+                btn.onclick=()=>{
+                    images.forEach(i=>i.style.display='none');
+                    tagMap[tag].forEach(i=>i.style.display='block');
+                };
+                bc.appendChild(btn);
+            });
+        </script>
+    </body>
+</html>
